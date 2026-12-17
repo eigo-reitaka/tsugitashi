@@ -1058,7 +1058,8 @@ function addWbr(root){brify(root);fixSlash(root);
     if(c.offsetHeight>lh*1.5)c.classList.add("flow")})
 }
 function lastRes(id){return store.sets[id]?.last?.res||null}
-function curLevel(){const open=LEVELS.filter(l=>l.ids.length);return(open.find(l=>l.ids.some(id=>lastRes(id)!=="ok"))||open[open.length-1]).n}
+/* ホームの「続きから」：まだ一度も解いていない問題があるステップ。ヒントあり・間違えた問題は学習記録の復習で練習する */
+function curLevel(){const open=LEVELS.filter(l=>l.ids.length);return(open.find(l=>l.ids.some(id=>!store.sets[id]))||open[open.length-1]).n}
 function navTop(title,sub,back="home"){return`<header class="top bar"><span class="navl"><button class="round" data-act="back" aria-label="1つ戻る" title="1つ戻る">${IC.back}</button><button class="homebtn glass" data-act="go" data-v="home" aria-label="ホームに戻る">${IC.home}<span>ホーム</span></button></span><div class="navt">${esc(title)}${sub?`<small>${esc(sub)}</small>`:""}</div><span style="width:40px"></span></header>`}
 
 function safariNote(){if(!IOS_OTHER)return"";const ok=location.protocol==="https:";
